@@ -10,7 +10,7 @@ class StartScreen(Screen):
         surface = self.main_surface
 
         try:
-            background_image = pygame.image.load("bgimage/source.png")
+            background_image = pygame.image.load("source.png")
 
             background_image = pygame.transform.scale(background_image, (500, 500))
             surface.blit(background_image, (0, 0))
