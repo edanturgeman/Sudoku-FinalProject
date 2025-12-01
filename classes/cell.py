@@ -27,8 +27,8 @@ class Cell:
         text_rect.center = (self.position[0]+self.size[0]/2,self.position[1]+self.size[1]/2)
 
         sketched_font = pygame.font.SysFont("Arial", 15)
-        sketched_text_surface = sketched_font.render(self.sketched_text,True,"grey")
-        sketched_text_rect = text_surface.get_rect()
+        sketched_text_surface = sketched_font.render(self.sketched_text,True,"black")
+        sketched_text_rect = sketched_text_surface.get_rect()
         sketched_text_rect.center = (self.position[0]+self.size[0]/4,self.position[1]+self.size[1]/4)
 
         surface.blit(text_surface,text_rect)

@@ -89,20 +89,27 @@ class SudokuScreen(Screen):
                     lis = []
                     for x in range(3*top_left_x,3*top_left_x+3):
                         for y in range(3*top_left_y,3*top_left_y+3):
-                            lis.append(self.board[x][y])
+                            lis.append(self.board[y][x])
                     if not is_list_valid(lis):
                         is_board_valid = False
             if is_board_valid == True:
                 self.screen_manager.set_screen(self.screen_manager.make_screen("Win"))
             else:
                 self.screen_manager.set_screen(self.screen_manager.make_screen("Lose"))
+
     def process_event(self, event: Event):
         super().process_event(event)
         if event.type == pygame.KEYDOWN and self.current_cell_pos != None:
             if pygame.K_0 < event.key <= pygame.K_9:
                 key_value = event.key - pygame.K_0
-                if self.current_cell != None and not self.current_cell.fixed and self.current_cell.central_text == "":
+                if self.current_cell != None and not self.current_cell.fixed:
                     self.current_cell.sketched_text = str(key_value)
+
+            if event.key == pygame.K_BACKSPACE or event.key == pygame.K_DELETE:
+                if self.current_cell != None and not self.current_cell.fixed:
+                    if self.current_cell.central_text == "":
+                        self.current_cell.sketched_text = ""
+
             if event.key == pygame.K_RETURN:
                 if self.current_cell != None and not self.current_cell.fixed and self.current_cell.sketched_text != "":
                     self.current_cell.central_text = self.current_cell.sketched_text
@@ -110,7 +117,7 @@ class SudokuScreen(Screen):
                     pos = self.current_cell_pos
                     assert self.board[pos[1]][pos[0]] == 0
                     self.board[pos[1]][pos[0]] = int(self.current_cell.central_text)
-                    
+
                     self.check_for_end_game()
 
 
@@ -134,11 +141,15 @@ class SudokuScreen(Screen):
                 self.current_cell.selected = True
 
         if event.type == pygame.MOUSEBUTTONDOWN:
-            for pos,cell in self.cells.items():
+            for pos, cell in self.cells.items():
                 if cell.cell_rect.collidepoint(event.pos):
                     if self.current_cell:
                         self.current_cell.selected = False
-                    if self.current_cell != cell:
+
+                    if self.current_cell == cell:
+                        self.current_cell = None
+                        self.current_cell_pos = None
+                    else:
                         self.current_cell = cell
                         self.current_cell_pos = pos
                         self.current_cell.selected = True
