@@ -102,7 +102,7 @@ class SudokuScreen(Screen):
         if event.type == pygame.KEYDOWN and self.current_cell_pos != None:
             if pygame.K_0 < event.key <= pygame.K_9:
                 key_value = event.key - pygame.K_0
-                if self.current_cell != None and not self.current_cell.fixed:
+                if self.current_cell != None and not self.current_cell.fixed and self.current_cell.central_text == "":
                     self.current_cell.sketched_text = str(key_value)
 
             if event.key == pygame.K_BACKSPACE or event.key == pygame.K_DELETE:
